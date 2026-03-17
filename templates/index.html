@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_title }}</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/themes.css">
+    <style>
+        /* 动态字体大小样式 */
+        :root {
+            /* 岗位相关 */
+            --font-task-name: {{ font_sizes.task_name }}px;
+            --font-engineer-name: {{ font_sizes.engineer_name }}px;
+            --font-progress-value: {{ font_sizes.progress_value }}px;
+            --font-status-text: {{ font_sizes.status_text }}px;
+            --font-section-title: {{ font_sizes.section_title }}px;
+            
+            /* 计时器相关 - 确保这个变量被正确应用 */
+            --font-timer-display: {{ font_sizes.timer_display }}px;
+            
+            /* 进度条相关 */
+            --font-circle-percent: {{ font_sizes.circle_percent }}px;      /* 圆形进度数值大小（如75） */
+            --font-progress-stats: {{ font_sizes.progress_stats }}px;
+            --font-progress-label: {{ font_sizes.progress_label }}px;
+            --progress-bar-height: {{ font_sizes.progress_bar_height }}px;
+        }
+        
+        .position-header h2 {
+            font-size: var(--font-section-title);
+        }
+        
+        .position-progress {
+            font-size: var(--font-progress-value);
+        }
+        
+        .engineer-name {
+            font-size: var(--font-engineer-name);
+        }
+        
+        .engineer-role {
+            font-size: var(--font-status-text);
+        }
+        
+        .task-description {
+            font-size: var(--font-task-name);
+        }
+        
+        .task-stats {
+            font-size: var(--font-status-text);
+        }
+        
+        .badge {
+            font-size: var(--font-status-text);
+        }
+        
+        /* 计时器数字大小 - 明确指定 */
+        .timer-display {
+            font-size: var(--font-timer-display) !important;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            line-height: 1.2;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+        
+        /* 圆形进度百分比数值大小 - 只控制数字，不包括%符号 */
+        .circular-progress .percentage {
+            font-size: var(--font-circle-percent);
+            font-weight: bold;
+            color: #333;
+            line-height: 1.2;
+        }
+        
+        .circular-progress .percentage small {
+            font-size: calc(var(--font-circle-percent) * 0.6);
+            font-weight: normal;
+            color: #666;
+        }
+        
+        .circular-progress .label {
+            font-size: var(--font-progress-label);
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .progress-bar-container {
+            height: var(--progress-bar-height);
+        }
+        
+        .progress-bar {
+            height: var(--progress-bar-height);
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+        
+        .progress-stats {
+            font-size: var(--font-progress-stats);
+            color: #666;
+        }
+        
+        /* 确保计时器警告样式不影响字体大小 */
+        .timer-display.warning {
+            color: #ff4444;
+            animation: pulse 1s infinite;
+            font-size: var(--font-timer-display) !important;
+        }
+    </style>
+</head>
+<body class="theme-{{ theme }}">
+    <div class="container">
+        <div class="header">
+            <h1>🏆 {{ site_title }}</h1>
+            
+            <!-- 刷新控制面板 -->
+            <div class="refresh-control">
+                <div class="refresh-control-item">
+                    <label for="refresh-interval">自动刷新周期:</label>
+                    <select id="refresh-interval" class="refresh-select">
+                        <option value="2000">2秒</option>
+                        <option value="3000">3秒</option>
+                        <option value="5000">5秒</option>
+                        <option value="10000" selected>10秒</option>
+                    </select>
+                </div>
+                <div class="refresh-control-item">
+                    <span id="countdown-timer" class="countdown-timer">下一轮刷新: --</span>
+                    <button id="manual-refresh" class="refresh-btn">🔄 立即刷新</button>
+                </div>
+            </div>
+            
+            <!-- 进度和计时器仪表盘 -->
+            <div class="progress-container">
+                <h2 style="font-size: var(--font-section-title);">📊 项目总体进度</h2>
+                
+                <div class="progress-dashboard">
+                    <!-- 圆形进度 -->
+                    <div class="circular-progress">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="bg-circle" cx="70" cy="70" r="60"></circle>
+                            <circle class="progress-circle" cx="70" cy="70" r="60" 
+                                    id="progress-circle" stroke-dashoffset="377"></circle>
+                        </svg>
+                        <div class="inner-text">
+                            <!-- 这里的百分比数值大小由 --font-circle-percent 控制 -->
+                            <div class="percentage" id="circle-percentage">0<small>%</small></div>
+                            <div class="label">任务进度</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 横向进度条 -->
+                    <div style="flex: 1; min-width: 150px;">
+                        <div class="progress-bar-container">
+                            <div id="overall-progress-bar" class="progress-bar" style="width: 0%;">
+                                <span id="overall-progress-text">0%</span>
+                            </div>
+                        </div>
+                        <div class="progress-stats" style="margin-top: 5px;">
+                            <span>已完成: <span id="completed-tasks">0</span>/<span id="total-tasks">0</span></span>
+                            <span>完成率: <span id="completion-rate">0%</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- 计时器面板 - 数字大小由 --font-timer-display 控制 -->
+                    <div class="timer-panel">
+                        <div class="timer-display-container">
+                            <div class="timer-display" id="timer-display">60:00</div>
+                            <div class="timer-label">剩余时间</div>
+                        </div>
+                        
+                        <div class="timer-controls">
+                            <button class="timer-btn start" id="timer-start" onclick="controlTimer('start')">
+                                ▶ 开始
+                            </button>
+                            <button class="timer-btn pause" id="timer-pause" onclick="controlTimer('pause')" disabled>
+                                ⏸ 暂停
+                            </button>
+                            <button class="timer-btn stop" id="timer-stop" onclick="controlTimer('reset')">
+                                ↺ 重置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="last-update">
+                    最后更新: <span id="last-update">暂无更新</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 岗位任务看板 -->
+        <div id="kanban-board" class="kanban-board">
+            <div class="loading">加载中...</div>
+        </div>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

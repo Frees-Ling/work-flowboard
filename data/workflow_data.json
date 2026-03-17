@@ -1,0 +1,105 @@
+{
+  "last_update": "2026-03-17 20:05:50",
+  "overall_progress": 42,
+  "positions": [
+    {
+      "engineer": {
+        "avatar": "何",
+        "name": "何工",
+        "role": "高级研发工程师"
+      },
+      "id": 1,
+      "name": "无人机装配与调试工程师",
+      "tasks": [
+        {
+          "completed": false,
+          "description": "1.动力系统焊接展示",
+          "id": 102
+        },
+        {
+          "completed": false,
+          "description": "2.飞控系统安装规范",
+          "id": 103
+        },
+        {
+          "completed": false,
+          "description": "3.装机后安全检测",
+          "id": 1773709527638.9124
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "飞控系统与通信工程师",
+      "tasks": [
+        {
+          "completed": false,
+          "description": "1.\t地面站快速配置",
+          "id": 201
+        },
+        {
+          "completed": false,
+          "description": "2.\tMAVLink协议深度应用",
+          "id": 202
+        },
+        {
+          "completed": false,
+          "description": "3.\t自主航线设置与故障保护",
+          "id": 203
+        }
+      ]
+    },
+    {
+      "engineer": {
+        "avatar": "凌",
+        "name": "凌工",
+        "role": "软件工程师"
+      },
+      "id": 1773709553812,
+      "name": "管道泄漏检测与视觉算法工程师",
+      "tasks": [
+        {
+          "completed": true,
+          "description": "1.\t图像预处理与缺陷识别",
+          "id": 1773709709054.8445
+        },
+        {
+          "completed": true,
+          "description": "2.\t管道变形测量算法",
+          "id": 1773709778506.0981
+        },
+        {
+          "completed": true,
+          "description": "3.\tROS集成与数据传输",
+          "id": 1773709821349.9932
+        }
+      ]
+    },
+    {
+      "engineer": {
+        "avatar": "文",
+        "name": "文选项",
+        "role": ""
+      },
+      "id": 1773709578589,
+      "name": "巡检数据分析与可视化工程师",
+      "tasks": [
+        {
+          "completed": true,
+          "description": "1.\t实时数据接收与GIS映射",
+          "id": 1773709835014.3672
+        },
+        {
+          "completed": true,
+          "description": "2.\t巡检报告自动生成",
+          "id": 1773709844718.9868
+        },
+        {
+          "completed": false,
+          "description": "3.\t可视化看板与工程讲解",
+          "id": 1773746835177.7268
+        }
+      ]
+    }
+  ]
+}

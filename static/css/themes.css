@@ -1,0 +1,93 @@
+/* 默认主题 */
+body.theme-default {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-default .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-default .progress-bar {
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+}
+
+/* 海洋主题 */
+body.theme-ocean {
+    background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+}
+
+.theme-ocean .btn-primary {
+    background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+}
+
+.theme-ocean .progress-bar {
+    background: linear-gradient(90deg, #00bcd4, #2193b0);
+}
+
+/* 日落主题 */
+body.theme-sunset {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+.theme-sunset .btn-primary {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+.theme-sunset .progress-bar {
+    background: linear-gradient(90deg, #ff9f43, #ff6b6b);
+}
+
+/* 森林主题 */
+body.theme-forest {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.theme-forest .btn-primary {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.theme-forest .progress-bar {
+    background: linear-gradient(90deg, #00b894, #11998e);
+}
+
+/* 午夜主题 */
+body.theme-midnight {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.theme-midnight .btn-primary {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.theme-midnight .progress-bar {
+    background: linear-gradient(90deg, #3498db, #2c3e50);
+}
+
+.theme-midnight .position-card {
+    background: #2d3436;
+    color: white;
+}
+
+.theme-midnight .position-card h2,
+.theme-midnight .position-card .task-description {
+    color: white;
+}
+
+.theme-midnight .task-item {
+    background: #3d3d3d;
+}
+
+.theme-midnight .task-item.completed {
+    background: #1e3a2e;
+}
+
+/* 主题切换动画 */
+body {
+    transition: background 0.5s ease;
+}
+
+.position-card,
+.btn,
+.progress-bar {
+    transition: all 0.3s ease;
+}

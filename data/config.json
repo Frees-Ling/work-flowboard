@@ -1,0 +1,104 @@
+{
+  "site_title": "无人机管道检测系统",
+  "current_theme": "midnight",
+  "font_size": {
+    "task_name": 14,
+    "engineer_name": 16,
+    "progress_value": 14,
+    "status_text": 12,
+    "section_title": 18,
+    "timer_display": 48,
+    "circle_percent": 24,
+    "progress_percent": 24,
+    "progress_stats": 12,
+    "progress_label": 10,
+    "progress_bar_height": 16
+  },
+  "progress_style": {
+    "percentage_font_size": 24,
+    "percentage_color": "#333333",
+    "progress_bar_height": 25,
+    "progress_bar_color": "#4caf50",
+    "stats_font_size": 15,
+    "stats_color": "#666666"
+  },
+  "timer_config": {
+    "total_minutes": 40,
+    "warning_minutes": 15,
+    "is_running": false,
+    "remaining_seconds": 3600,
+    "paused_remaining": null
+  },
+  "available_themes": [
+    {
+      "id": "default",
+      "name": "默认主题",
+      "description": "紫色渐变风格",
+      "colors": {
+        "primary": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        "secondary": "#4CAF50",
+        "accent": "#ff6b6b",
+        "background": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        "card_bg": "#ffffff",
+        "text_primary": "#333333",
+        "text_secondary": "#666666"
+      }
+    },
+    {
+      "id": "ocean",
+      "name": "海洋主题",
+      "description": "蓝色海洋风格",
+      "colors": {
+        "primary": "linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%)",
+        "secondary": "#00bcd4",
+        "accent": "#ff9800",
+        "background": "linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%)",
+        "card_bg": "#ffffff",
+        "text_primary": "#333333",
+        "text_secondary": "#666666"
+      }
+    },
+    {
+      "id": "sunset",
+      "name": "日落主题",
+      "description": "暖色日落风格",
+      "colors": {
+        "primary": "linear-gradient(135deg, #ff6b6b 0%, #feca57 100%)",
+        "secondary": "#ff9f43",
+        "accent": "#ff6b6b",
+        "background": "linear-gradient(135deg, #ff6b6b 0%, #feca57 100%)",
+        "card_bg": "#ffffff",
+        "text_primary": "#333333",
+        "text_secondary": "#666666"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "森林主题",
+      "description": "绿色森林风格",
+      "colors": {
+        "primary": "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+        "secondary": "#00b894",
+        "accent": "#fdcb6e",
+        "background": "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+        "card_bg": "#ffffff",
+        "text_primary": "#333333",
+        "text_secondary": "#666666"
+      }
+    },
+    {
+      "id": "midnight",
+      "name": "午夜主题",
+      "description": "深色星空风格",
+      "colors": {
+        "primary": "linear-gradient(135deg, #2c3e50 0%, #3498db 100%)",
+        "secondary": "#3498db",
+        "accent": "#e74c3c",
+        "background": "linear-gradient(135deg, #2c3e50 0%, #3498db 100%)",
+        "card_bg": "#2d3436",
+        "text_primary": "#ffffff",
+        "text_secondary": "#b2bec3"
+      }
+    }
+  ]
+}

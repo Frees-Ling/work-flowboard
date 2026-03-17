@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岗位客户端</title>
+    <link rel="stylesheet" href="/static/css/client.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 岗位任务管理客户端</h1>
+            <div class="position-selector">
+                <select id="position-select">
+                    <option value="">请选择岗位...</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="position-card">
+            <div class="position-header">
+                <h2>岗位名称</h2>
+                <input type="text" id="position-name" class="position-name-input" 
+                    placeholder="输入岗位名称" value="">
+            </div>
+            
+            <div class="progress-info">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <div id="progress-text" class="progress-text">请选择岗位</div>
+            </div>
+            
+            <div class="tasks-container" id="tasks-container">
+                <!-- 任务列表将在这里动态生成 -->
+            </div>
+            
+            <div class="buttons">
+                <button id="save-btn" class="btn btn-primary">保存修改</button>
+                <button id="refresh-btn" class="btn btn-secondary">刷新数据</button>
+            </div>
+            
+            <div id="alert-message" class="alert"></div>
+        </div>
+    </div>
+    
+    <script src="/static/js/client.js"></script>
+</body>
+</html>

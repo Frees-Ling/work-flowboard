@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统管理后台</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link rel="stylesheet" href="/static/css/themes.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ 系统管理后台</h1>
+            <div class="header-actions">
+                <a href="/" class="btn btn-secondary" target="_blank">查看主看板</a>
+                <a href="/client" class="btn btn-secondary" target="_blank">查看客户端</a>
+            </div>
+            
+            <!-- 选项卡导航 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="basic-tab">基本设置</button>
+                <button class="tab-btn" data-tab="positions-tab">岗位管理</button>
+                <button class="tab-btn" data-tab="themes-tab">主题配色</button>
+                <button class="tab-btn" data-tab="font-tab">字体设置</button>
+                <button class="tab-btn" data-tab="timer-tab">计时器设置</button>
+            </div>
+        </div>
+        
+        <!-- 基本设置选项卡 -->
+        <div id="basic-tab" class="tab-content active">
+            <div class="card">
+                <h3>网站基本设置</h3>
+                <div class="form-group">
+                    <label for="site-title">看板主标题</label>
+                    <input type="text" id="site-title" class="form-control" 
+                        placeholder="输入看板标题">
+                </div>
+                <div class="form-group">
+                    <label for="refresh-interval">默认刷新周期</label>
+                    <select id="refresh-interval" class="form-control">
+                        <option value="2000">2秒</option>
+                        <option value="3000">3秒</option>
+                        <option value="5000">5秒</option>
+                        <option value="10000">10秒</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveBasicSettings()">保存设置</button>
+            </div>
+        </div>
+        
+        <!-- 岗位管理选项卡 -->
+        <div id="positions-tab" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>岗位配置管理</h3>
+                    <button class="btn btn-success" onclick="addPosition()">➕ 添加新岗位</button>
+                </div>
+                
+                <div id="positions-container" class="positions-list">
+                    <!-- 岗位列表将动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主题配色选项卡 -->
+        <div id="themes-tab" class="tab-content">
+            <div class="card">
+                <h3>选择主题配色</h3>
+                <p style="color: #666; margin-bottom: 20px;">点击主题卡片即可切换整个系统的配色方案</p>
+                
+                <div id="themes-container" class="themes-grid">
+                    <!-- 主题列表将动态生成 -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>当前主题颜色预览</h3>
+                <div id="color-preview" class="color-preview">
+                    <!-- 颜色预览将动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 字体设置选项卡（整合进度条文字设置） -->
+        <div id="font-tab" class="tab-content">
+            <div class="card">
+                <h3>文字大小设置</h3>
+                <p style="color: #666; margin-bottom: 20px;">拖动滑块调整各元素文字大小（单位：像素）</p>
+                
+                <div class="font-size-settings" id="font-size-settings">
+                    <!-- 字体大小设置项将动态生成，包含进度条相关设置 -->
+                </div>
+                
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="saveFontSettings()">保存字体设置</button>
+                    <button class="btn btn-secondary" onclick="resetFontSettings()">恢复默认</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>实时预览</h3>
+                <div class="preview-section" id="font-preview">
+                    <!-- 预览将动态生成，包含进度条预览 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 计时器设置选项卡 -->
+        <div id="timer-tab" class="tab-content">
+            <div class="card">
+                <h3>计时器设置</h3>
+                
+                <div class="timer-settings">
+                    <div class="setting-group">
+                        <h4>基本设置</h4>
+                        <div class="setting-row">
+                            <label>项目总时长：</label>
+                            <input type="number" id="total-minutes" min="1" max="480" value="60">
+                            <span>分钟</span>
+                        </div>
+                        <div class="setting-row">
+                            <label>警告时间阈值：</label>
+                            <input type="number" id="warning-minutes" min="1" max="60" value="10">
+                            <span>分钟（剩余时间少于此值时红色高亮）</span>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4>当前状态</h4>
+                        <div class="setting-row">
+                            <label>计时器状态：</label>
+                            <span id="timer-state" class="timer-status status-stopped">已停止</span>
+                        </div>
+                        <div class="setting-row">
+                            <label>剩余时间：</label>
+                            <span id="remaining-time-display">60分钟</span>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4>管理操作</h4>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="saveTimerSettings()">保存设置</button>
+                            <button class="btn btn-secondary" onclick="resetTimer()">重置计时器</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>预览效果</h3>
+                <div class="timer-preview">
+                    <div class="preview-timer" style="display: flex; align-items: center; gap: 20px;">
+                        <div style="flex: 1; text-align: center;">
+                            <div class="preview-timer-display" id="preview-timer" 
+                                 style="font-size: 48px; font-weight: bold;">60</div>
+                            <div style="font-size: 12px; color: #666;">剩余分钟</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <span style="font-size: 12px;">总: <span id="preview-total">60</span>分钟</span>
+                            <span style="font-size: 12px;">警告: <span id="preview-warning">10</span>分钟</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 提示消息 -->
+        <div id="alert-message" class="alert"></div>
+    </div>
+    
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
